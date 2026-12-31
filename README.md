@@ -26,9 +26,9 @@
   <img src="./assets/stack-anim-dark.svg" alt="Web & WM Tech Stack" width="100%" />
 </picture>
 
-<!-- Ganti URL Instagram, Email, dan LinkedIn kamu di bawah ini -->
+<!-- Ganti URL Email dan LinkedIn kamu di bawah ini -->
 <p align="center">
-  <a href="https://instagram.com/YOUR_INSTAGRAM"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contact-instagram-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/contact-instagram-light.svg" /><img src="./assets/contact-instagram-dark.svg" alt="Instagram" width="32.4%" /></picture></a>
+  <a href="https://www.instagram.com/apipeven"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contact-instagram-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/contact-instagram-light.svg" /><img src="./assets/contact-instagram-dark.svg" alt="Instagram" width="32.4%" /></picture></a>
   <a href="mailto:YOUR_EMAIL@example.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contact-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/contact-email-light.svg" /><img src="./assets/contact-email-dark.svg" alt="Email" width="32.4%" /></picture></a>
   <a href="https://linkedin.com/in/YOUR_LINKEDIN"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contact-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/contact-linkedin-light.svg" /><img src="./assets/contact-linkedin-dark.svg" alt="LinkedIn" width="32.4%" /></picture></a>
 </p>
