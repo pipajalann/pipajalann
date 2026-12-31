@@ -530,7 +530,7 @@ def main() -> None:
         (ASSETS_DIR / f"hero-{mode}.svg").write_text(render_hero(cfg, mode), encoding="utf-8")
         (ASSETS_DIR / f"featured-{mode}.svg").write_text(render_featured(cfg, data, mode), encoding="utf-8")
         (ASSETS_DIR / f"stats-{mode}.svg").write_text(render_telemetry(cfg, data, mode), encoding="utf-8")
-        (ASSETS_DIR / f"stack-v2-{mode}.svg").write_text(render_stack(cfg, mode), encoding="utf-8")
+        (ASSETS_DIR / f"stack-anim-{mode}.svg").write_text(render_stack(cfg, mode), encoding="utf-8")
         for c in contacts:
             (ASSETS_DIR / f'contact-{c["id"]}-{mode}.svg').write_text(render_contact_btn(c["id"], c["label"], mode), encoding="utf-8")
     print(f"[info] Wrote {8 + len(contacts) * 2} SVGs to {ASSETS_DIR}")

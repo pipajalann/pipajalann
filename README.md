@@ -21,9 +21,9 @@
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-v2-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-v2-light.svg" />
-  <img src="./assets/stack-v2-dark.svg" alt="Web & WM Tech Stack" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-anim-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-anim-light.svg" />
+  <img src="./assets/stack-anim-dark.svg" alt="Web & WM Tech Stack" width="100%" />
 </picture>
 
 <!-- Ganti URL Instagram, Email, dan LinkedIn kamu di bawah ini -->
