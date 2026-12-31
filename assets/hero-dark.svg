@@ -7,12 +7,13 @@
   <rect width="900" height="256" fill="#080808"/>
   <rect x="0.75" y="0.75" width="898.5" height="254.5" fill="#0E0E0E" stroke="#383838" stroke-width="1.5"/>
 
-  <!-- Breathing brutalist vertical accent bar -->
-  <rect x="36" y="34" width="4" height="52" fill="#E51400">
-    <animate attributeName="opacity" values="1;0.25;1" dur="2.6s" repeatCount="indefinite"/>
+  <!-- Brutalist one-way animated perimeter box around display name -->
+  <rect x="36" y="24" width="381" height="66" fill="#080808" stroke="#262626" stroke-width="1.5"/>
+  <rect x="36" y="24" width="381" height="66" fill="none" stroke="#E51400" stroke-width="2.5" stroke-dasharray="170 724">
+    <animate attributeName="stroke-dashoffset" from="0" to="-894" dur="3.2s" repeatCount="indefinite"/>
   </rect>
-  <text x="54" y="80" fill="#F5F5F5" font-family="'Helvetica Neue', 'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="48" font-weight="900" letter-spacing="2.5">PIPAJALANN</text>
-  <text x="36" y="114" fill="#8C8C8C" font-family="'Helvetica Neue', 'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="14.5" letter-spacing="0.2">Building raw, high-contrast interfaces &amp; fast Linux systems.</text>
+  <text x="226.5" y="73" text-anchor="middle" fill="#F5F5F5" font-family="'Helvetica Neue', 'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="44" font-weight="900" letter-spacing="3">PIPAJALANN</text>
+  <text x="36" y="117" fill="#8C8C8C" font-family="'Helvetica Neue', 'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="14.5" letter-spacing="0.2">Building raw, high-contrast interfaces &amp; fast Linux systems.</text>
 
   <line x1="0" y1="136" x2="900" y2="136" stroke="#262626" stroke-width="1"/><text x="64" y="164" text-anchor="middle" fill="#8C8C8C" font-family="'Helvetica Neue', 'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="17" font-weight="800" letter-spacing="1.6">ABOUT</text><text x="63" y="198" text-anchor="middle" fill="#F5F5F5" font-family="'Helvetica Neue', 'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="42" font-weight="900" letter-spacing="-0.5">ME</text><line x1="126" y1="136" x2="126" y2="212" stroke="#262626" stroke-width="1"/><text x="150" y="169" fill="#F5F5F5" font-family="'Helvetica Neue', 'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.5" opacity="0.88">Developer drawn to raw brutalist geometry, zero-bloat Wayland desktops, and fast web apps.</text><text x="150" y="191" fill="#F5F5F5" font-family="'Helvetica Neue', 'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.5" opacity="0.88">Shipping fullstack tools with Python (FastAPI) &amp; React, and native Linux shells with Rust, QML &amp; Lua.</text>
 

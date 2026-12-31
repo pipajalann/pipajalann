@@ -251,6 +251,14 @@ def render_hero(cfg: dict[str, Any], theme_name: str) -> str:
     scan_col = "#FFFFFF" if theme_name == "dark" else "#0B0B0B"
     scan_clip = f"hero-scan-{theme_name}"
 
+    # Exact box framing displayName with a continuous one-way clockwise SMIL trace
+    box_x, box_y, box_h = 36, 24, 66
+    box_w = max(280, int(len(cfg["displayName"]) * 32.5 + 56))
+    perim = 2 * (box_w + box_h)
+    dash = 170
+    gap_dash = perim - dash
+    name_cx = box_x + box_w / 2.0
+
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{name}">
   <defs>
     <clipPath id="{scan_clip}">
@@ -260,12 +268,13 @@ def render_hero(cfg: dict[str, Any], theme_name: str) -> str:
   <rect width="{w}" height="{h}" fill="{t["bg"]}"/>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" fill="{t["surface"]}" stroke="{t["border_outer"]}" stroke-width="1.5"/>
 
-  <!-- Breathing brutalist vertical accent bar -->
-  <rect x="36" y="34" width="4" height="52" fill="{accent}">
-    <animate attributeName="opacity" values="1;0.25;1" dur="2.6s" repeatCount="indefinite"/>
+  <!-- Brutalist one-way animated perimeter box around display name -->
+  <rect x="{box_x}" y="{box_y}" width="{box_w}" height="{box_h}" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.5"/>
+  <rect x="{box_x}" y="{box_y}" width="{box_w}" height="{box_h}" fill="none" stroke="{accent}" stroke-width="2.5" stroke-dasharray="{dash} {gap_dash}">
+    <animate attributeName="stroke-dashoffset" from="0" to="-{perim}" dur="3.2s" repeatCount="indefinite"/>
   </rect>
-  <text x="54" y="80" fill="{t["text"]}" font-family="{FONT_SANS}" font-size="48" font-weight="900" letter-spacing="2.5">{name}</text>
-  <text x="36" y="114" fill="{t["muted"]}" font-family="{FONT_SANS}" font-size="14.5" letter-spacing="0.2">{tagline}</text>
+  <text x="{name_cx:.1f}" y="{box_y + 49}" text-anchor="middle" fill="{t["text"]}" font-family="{FONT_SANS}" font-size="44" font-weight="900" letter-spacing="3">{name}</text>
+  <text x="36" y="117" fill="{t["muted"]}" font-family="{FONT_SANS}" font-size="14.5" letter-spacing="0.2">{tagline}</text>
 
   {about_svg}
 
