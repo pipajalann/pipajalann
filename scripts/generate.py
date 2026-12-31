@@ -233,13 +233,13 @@ def render_hero(cfg: dict[str, Any], theme_name: str) -> str:
     meta_line_y = 136
     if has_about:
         about_text = "".join(
-            f'<text x="150" y="{165 + i * 22}" fill="{t["text"]}" font-family="{FONT_SANS}" font-size="13.5" opacity="0.88">{esc(line)}</text>'
+            f'<text x="150" y="{169 + i * 22}" fill="{t["text"]}" font-family="{FONT_SANS}" font-size="13.5" opacity="0.88">{esc(line)}</text>'
             for i, line in enumerate(about_lines)
         )
         about_svg = (
             f'<line x1="0" y1="136" x2="{w}" y2="136" stroke="{t["border"]}" stroke-width="1"/>'
-            f'<text x="63" y="165" text-anchor="middle" fill="{t["muted"]}" font-family="{FONT_SANS}" font-size="19" font-weight="900" letter-spacing="1.2">ABOUT</text>'
-            f'<text x="63" y="198" text-anchor="middle" fill="{t["text"]}" font-family="{FONT_SANS}" font-size="37" font-weight="900" letter-spacing="6">ME</text>'
+            f'<text x="64" y="164" text-anchor="middle" fill="{t["muted"]}" font-family="{FONT_SANS}" font-size="17" font-weight="800" letter-spacing="1.6">ABOUT</text>'
+            f'<text x="63" y="198" text-anchor="middle" fill="{t["text"]}" font-family="{FONT_SANS}" font-size="42" font-weight="900" letter-spacing="-0.5">ME</text>'
             f'<line x1="126" y1="136" x2="126" y2="212" stroke="{t["border"]}" stroke-width="1"/>'
             f'{about_text}'
         )
