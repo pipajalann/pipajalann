@@ -310,8 +310,7 @@ def render_featured(cfg: dict[str, Any], data: dict[str, Any], theme_name: str) 
 def render_telemetry(cfg: dict[str, Any], data: dict[str, Any], theme_name: str) -> str:
     t = THEMES[theme_name]
     accent = cfg.get("accentColor", "#E51400")
-    chip_bg = "#171717" if theme_name == "dark" else "#DFDDD5"
-    w, h = 900, 248
+    w, h = 900, 166
 
     streak_val = max(int(data.get("currentStreak", 0)), int(data.get("maxStreak", 0)))
     metrics = [
@@ -358,18 +357,35 @@ def render_telemetry(cfg: dict[str, Any], data: dict[str, Any], theme_name: str)
             f'<text x="{lx + 14 + len(lname) * 6.8 + 7:.1f}" y="146" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10">{lang["pct"]:.1f}%</text>'
         )
 
-    # Highlighted flat borderless Brutalist Tech Stack cells (spanning full inner width)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="GitHub Telemetry">
+  <rect width="{w}" height="{h}" fill="{t["bg"]}"/>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" fill="{t["surface"]}" stroke="{t["border_outer"]}" stroke-width="1.5"/>
+
+  {"".join(stat_svg)}
+
+  <line x1="0" y1="96" x2="{w}" y2="96" stroke="{t["border"]}" stroke-width="1"/>
+  {"".join(segs)}
+  {"".join(legends)}
+</svg>
+'''
+
+
+def render_stack(cfg: dict[str, Any], theme_name: str) -> str:
+    t = THEMES[theme_name]
+    accent = cfg.get("accentColor", "#E51400")
+    chip_bg = "#171717" if theme_name == "dark" else "#DFDDD5"
+    w, h = 900, 96
+
     stack_items = cfg.get("stack", [])
     n_items = max(1, len(stack_items))
     gap = 8.0
-    # Weight widths gently by label length so longer tags like PYTHON (FASTAPI) breathe naturally
     weights = [max(7.0, len(s) + 3.5) for s in stack_items]
     total_w = sum(weights)
     avail_w = (w - 72) - gap * (n_items - 1)
     stack_svg = []
     sx = 36.0
-    sy = 196.0
-    sh = 32.0
+    sy = 44.0
+    sh = 34.0
     for idx, item in enumerate(stack_items):
         cw = (weights[idx] / total_w) * avail_w
         if idx == n_items - 1:
@@ -379,25 +395,18 @@ def render_telemetry(cfg: dict[str, Any], data: dict[str, Any], theme_name: str)
         if is_primary:
             stack_svg.append(f'<rect x="{sx:.1f}" y="{sy:.1f}" width="3" height="{sh:.1f}" fill="{accent}"/>')
         stack_svg.append(
-            f'<text x="{sx + cw / 2 + (1.5 if is_primary else 0):.1f}" y="{sy + 20.5:.1f}" text-anchor="middle" fill="{t["text"]}" font-family="{FONT_MONO}" font-size="10.5" font-weight="800" letter-spacing="0.8">{esc(item)}</text>'
+            f'<text x="{sx + cw / 2 + (1.5 if is_primary else 0):.1f}" y="{sy + 21.5:.1f}" text-anchor="middle" fill="{t["text"]}" font-family="{FONT_MONO}" font-size="10.5" font-weight="800" letter-spacing="0.8">{esc(item)}</text>'
         )
         sx += cw + gap
 
     updated = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="GitHub Telemetry and Tech Stack">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Tech Stack">
   <rect width="{w}" height="{h}" fill="{t["bg"]}"/>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" fill="{t["surface"]}" stroke="{t["border_outer"]}" stroke-width="1.5"/>
 
-  {"".join(stat_svg)}
-
-  <line x1="0" y1="96" x2="{w}" y2="96" stroke="{t["border"]}" stroke-width="1"/>
-  {"".join(segs)}
-  {"".join(legends)}
-
-  <line x1="0" y1="164" x2="{w}" y2="164" stroke="{t["border"]}" stroke-width="1"/>
-  <text x="36" y="185" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="1.5">TECH STACK</text>
-  <text x="{w - 36}" y="185" text-anchor="end" fill="{t["subtle"]}" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="0.8">SYNC {updated}</text>
+  <text x="36" y="29" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="1.5">TECH STACK</text>
+  <text x="{w - 36}" y="29" text-anchor="end" fill="{t["subtle"]}" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="0.8">SYNC {updated}</text>
   {"".join(stack_svg)}
 </svg>
 '''
@@ -454,9 +463,10 @@ def main() -> None:
         (ASSETS_DIR / f"hero-{mode}.svg").write_text(render_hero(cfg, mode), encoding="utf-8")
         (ASSETS_DIR / f"featured-{mode}.svg").write_text(render_featured(cfg, data, mode), encoding="utf-8")
         (ASSETS_DIR / f"telemetry-{mode}.svg").write_text(render_telemetry(cfg, data, mode), encoding="utf-8")
+        (ASSETS_DIR / f"stack-{mode}.svg").write_text(render_stack(cfg, mode), encoding="utf-8")
         for c in contacts:
             (ASSETS_DIR / f'contact-{c["id"]}-{mode}.svg').write_text(render_contact_btn(c["id"], c["label"], mode), encoding="utf-8")
-    print(f"[info] Wrote {6 + len(contacts) * 2} SVGs to {ASSETS_DIR}")
+    print(f"[info] Wrote {8 + len(contacts) * 2} SVGs to {ASSETS_DIR}")
 
 
 if __name__ == "__main__":

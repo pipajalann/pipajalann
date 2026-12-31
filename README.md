@@ -17,7 +17,13 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/telemetry-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg" />
-  <img src="./assets/telemetry-dark.svg" alt="GitHub Stats & Tech Stack" width="100%" />
+  <img src="./assets/telemetry-dark.svg" alt="GitHub Stats" width="100%" />
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
+  <img src="./assets/stack-dark.svg" alt="Tech Stack" width="100%" />
 </picture>
 
 <!-- Ganti URL Instagram, Email, dan LinkedIn kamu di bawah ini -->
