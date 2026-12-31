@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="246" viewBox="0 0 900 246" role="img" aria-label="PIPAJALANN Brutalist Profile">
+  <defs>
+    <pattern id="hatch-hero-light" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#D5D3C9" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="246" fill="#F2F1ED"/>
+  <rect x="16" y="16" width="868" height="214" fill="#EAE8E1" stroke="#0B0B0B" stroke-width="1.5"/>
+  <g fill="none" stroke="#0B0B0B" stroke-width="1.5" opacity="0.85"><path d="M8 18 V8 H18"/><path d="M882 8 H892 V18"/><path d="M8 228 V238 H18"/><path d="M882 238 H892 V228"/></g>
+
+  <!-- Top Structural Header Strip -->
+  <rect x="16" y="16" width="868" height="32" fill="#DFDDD4"/>
+  <line x1="16" y1="48" x2="884" y2="48" stroke="#BFBDB4" stroke-width="1"/>
+  <text x="30" y="36" fill="#0B0B0B" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" letter-spacing="1.4">01 // PROFILE — ARCH / WAYLAND</text>
+  <rect x="766" y="23" width="104" height="18" fill="#F2F1ED" stroke="#BFBDB4" stroke-width="1"/>
+  <rect x="774" y="29" width="6" height="6" fill="#E51400"/>
+  <text x="786" y="35.5" fill="#0B0B0B" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" letter-spacing="1">BUILDING</text>
+
+  <!-- Right Architectural Hatch Column -->
+  <rect x="748" y="48" width="136" height="136" fill="url(#hatch-hero-light)"/>
+  <line x1="748" y1="48" x2="748" y2="184" stroke="#BFBDB4" stroke-width="1"/>
+  <rect x="770" y="138" width="92" height="24" fill="#0B0B0B"/>
+  <text x="816" y="154" text-anchor="middle" fill="#F2F1ED" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1.2">RAW // 0PX</text>
+
+  <!-- Massive Display Title & Tagline -->
+  <rect x="30" y="68" width="6" height="64" fill="#E51400"/>
+  <text x="48" y="122" fill="#0B0B0B" font-family="'Helvetica Neue', 'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="56" font-weight="900" letter-spacing="3">PIPAJALANN</text>
+  <text x="30" y="162" fill="#5C5B56" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11.5" letter-spacing="0.8">CRAFTING RAW, HIGH-CONTRAST INTERFACES &amp; LOW-OVERHEAD LINUX SYSTEMS.</text>
+
+  <!-- Bottom 4-Column Structural Metadata Strip -->
+  <line x1="16" y1="184" x2="884" y2="184" stroke="#BFBDB4" stroke-width="1"/>
+  <text x="30.0" y="201" fill="#5C5B56" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.2">SYSTEM</text><text x="30.0" y="220" fill="#0B0B0B" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="0.6">CACHYOS LINUX</text><line x1="233.0" y1="184" x2="233.0" y2="230" stroke="#BFBDB4" stroke-width="1"/><text x="247.0" y="201" fill="#5C5B56" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.2">COMPOSITOR</text><text x="247.0" y="220" fill="#0B0B0B" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="0.6">HYPRLAND LUA</text><line x1="450.0" y1="184" x2="450.0" y2="230" stroke="#BFBDB4" stroke-width="1"/><text x="464.0" y="201" fill="#5C5B56" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.2">AESTHETIC</text><text x="464.0" y="220" fill="#0B0B0B" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="0.6">BRUTALISM / 0PX</text><line x1="667.0" y1="184" x2="667.0" y2="230" stroke="#BFBDB4" stroke-width="1"/><text x="681.0" y="201" fill="#5C5B56" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.2">ZONE</text><text x="681.0" y="220" fill="#0B0B0B" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="0.6">ID // UTC+7</text>
+</svg>
