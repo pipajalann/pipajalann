@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="292" height="48" viewBox="0 0 292 48" role="img" aria-label="LINKEDIN">
   <rect width="292" height="48" fill="#F4F3EF"/>
   <rect x="0.75" y="0.75" width="290.5" height="46.5" fill="#ECEAE3" stroke="#141414" stroke-width="1.5"/>
-  <text x="20" y="28.5" fill="#0B0B0B" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="1.6">LINKEDIN</text>
-  <text x="272" y="29" text-anchor="end" fill="#5E5D57" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700">↗</text>
+  <g transform="translate(18, 16) scale(0.68)" fill="#0B0B0B"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM8.34 18.34H5.67V9.75h2.67v8.59zM7 8.58a1.55 1.55 0 1 1 0-3.1 1.55 1.55 0 0 1 0 3.1zm11.34 9.76h-2.67v-4.18c0-1-.02-2.28-1.39-2.28-1.39 0-1.6 1.09-1.6 2.21v4.25h-2.66V9.75h2.56v1.17h.04c.36-.68 1.23-1.39 2.53-1.39 2.7 0 3.19 1.78 3.19 4.09v4.72z"/></g>
+  <text x="44" y="28.5" fill="#0B0B0B" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="1.6">LINKEDIN</text>
+  <text x="274" y="29" text-anchor="end" fill="#5E5D57" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700">↗</text>
 </svg>

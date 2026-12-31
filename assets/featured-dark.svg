@@ -10,9 +10,11 @@
   <text x="36" y="74" fill="#F5F5F5" font-family="'Helvetica Neue', 'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="28" font-weight="900" letter-spacing="0.4">metro-hyprland-dotfiles</text>
   <text x="36" y="106" fill="#8C8C8C" font-family="'Helvetica Neue', 'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.5">Pure flat 0px Wayland desktop shell — Hyprland Lua, Quickshell QML, zero-crate Rust...</text>
 
-  <!-- Right: Minimal Spec & Open CTA -->
+  <!-- Right: Crisp Vector Star + Stack & Open CTA -->
   <line x1="664" y1="0" x2="664" y2="138" stroke="#262626" stroke-width="1"/>
-  <text x="692" y="38" fill="#8C8C8C" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10" letter-spacing="1.2">★ 1   ·   RUST · QML · LUA</text>
+  <g transform="translate(692, 26) scale(0.58)" fill="#F5F5F5"><path d="M12 1.5l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.27l-6.18 3.24 1.18-6.88-5-4.87 6.91-1L12 1.5z"/></g>
+  <text x="712" y="38.5" fill="#F5F5F5" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="800">1</text>
+  <text x="734" y="38" fill="#8C8C8C" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10" letter-spacing="1.1">·  RUST · QML · LUA</text>
   <rect x="692" y="74" width="172" height="34" fill="#F5F5F5"/>
   <text x="778" y="95.5" text-anchor="middle" fill="#080808" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="800" letter-spacing="1.3">OPEN ↗</text>
 </svg>

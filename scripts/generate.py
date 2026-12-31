@@ -221,10 +221,28 @@ def fallback_telemetry(cfg: dict[str, Any]) -> dict[str, Any]:
 def render_hero(cfg: dict[str, Any], theme_name: str) -> str:
     t = THEMES[theme_name]
     accent = cfg.get("accentColor", "#E51400")
-    w, h = 900, 178
+    about_lines = cfg.get("about", [])[:2]
+    has_about = len(about_lines) > 0
+    w = 900
+    h = 252 if has_about else 178
     name = esc(cfg["displayName"])
     tagline = esc(cfg["tagline"])
     meta_str = "   ·   ".join(esc(m) for m in cfg.get("meta", []))
+
+    about_svg = ""
+    meta_line_y = 136
+    if has_about:
+        about_text = "".join(
+            f'<text x="150" y="{162 + i * 21}" fill="{t["text"]}" font-family="{FONT_SANS}" font-size="13.5" opacity="0.88">{esc(line)}</text>'
+            for i, line in enumerate(about_lines)
+        )
+        about_svg = (
+            f'<line x1="0" y1="136" x2="{w}" y2="136" stroke="{t["border"]}" stroke-width="1"/>'
+            f'<text x="36" y="162" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1.5">ABOUT ME</text>'
+            f'<line x1="126" y1="136" x2="126" y2="208" stroke="{t["border"]}" stroke-width="1"/>'
+            f'{about_text}'
+        )
+        meta_line_y = 208
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{name}">
   <rect width="{w}" height="{h}" fill="{t["bg"]}"/>
@@ -234,8 +252,10 @@ def render_hero(cfg: dict[str, Any], theme_name: str) -> str:
   <text x="54" y="80" fill="{t["text"]}" font-family="{FONT_SANS}" font-size="48" font-weight="900" letter-spacing="2.5">{name}</text>
   <text x="36" y="114" fill="{t["muted"]}" font-family="{FONT_SANS}" font-size="14.5" letter-spacing="0.2">{tagline}</text>
 
-  <line x1="0" y1="136" x2="{w}" y2="136" stroke="{t["border"]}" stroke-width="1"/>
-  <text x="36" y="161" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="11" letter-spacing="1.4">{meta_str}</text>
+  {about_svg}
+
+  <line x1="0" y1="{meta_line_y}" x2="{w}" y2="{meta_line_y}" stroke="{t["border"]}" stroke-width="1"/>
+  <text x="36" y="{meta_line_y + 27}" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="11" letter-spacing="1.4">{meta_str}</text>
 </svg>
 '''
 
@@ -254,6 +274,14 @@ def render_featured(cfg: dict[str, Any], data: dict[str, Any], theme_name: str) 
     stars = fmt_num(int(fdata.get("stars", 0)))
     stack = esc(fcfg.get("stack", "RUST · QML · LUA"))
 
+    # Crisp 14x14 geometric vector star icon (never depends on system Unicode glyph size)
+    star_icon = (
+        f'<g transform="translate(692, 26) scale(0.58)" fill="{t["text"]}">'
+        '<path d="M12 1.5l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.27l-6.18 3.24 1.18-6.88-5-4.87 6.91-1L12 1.5z"/>'
+        "</g>"
+    )
+    stars_w = len(stars) * 8
+
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Featured Repository {repo_name}">
   <rect width="{w}" height="{h}" fill="{t["bg"]}"/>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" fill="{t["surface"]}" stroke="{t["border_outer"]}" stroke-width="1.5"/>
@@ -266,9 +294,11 @@ def render_featured(cfg: dict[str, Any], data: dict[str, Any], theme_name: str) 
   <text x="36" y="74" fill="{t["text"]}" font-family="{FONT_SANS}" font-size="28" font-weight="900" letter-spacing="0.4">{repo_name}</text>
   <text x="36" y="106" fill="{t["muted"]}" font-family="{FONT_SANS}" font-size="13.5">{desc}</text>
 
-  <!-- Right: Minimal Spec & Open CTA -->
+  <!-- Right: Crisp Vector Star + Stack & Open CTA -->
   <line x1="664" y1="0" x2="664" y2="{h}" stroke="{t["border"]}" stroke-width="1"/>
-  <text x="692" y="38" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10" letter-spacing="1.2">★ {stars}   ·   {stack}</text>
+  {star_icon}
+  <text x="712" y="38.5" fill="{t["text"]}" font-family="{FONT_MONO}" font-size="12.5" font-weight="800">{stars}</text>
+  <text x="{726 + stars_w}" y="38" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10" letter-spacing="1.1">·  {stack}</text>
   <rect x="692" y="74" width="172" height="34" fill="{t["inv_bg"]}"/>
   <text x="778" y="95.5" text-anchor="middle" fill="{t["inv_fg"]}" font-family="{FONT_MONO}" font-size="11" font-weight="800" letter-spacing="1.3">OPEN ↗</text>
 </svg>
@@ -345,15 +375,32 @@ def render_telemetry(cfg: dict[str, Any], data: dict[str, Any], theme_name: str)
 '''
 
 
-def render_contact_btn(label: str, theme_name: str) -> str:
+CONTACT_ICONS = {
+    "instagram": (
+        '<path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>'
+    ),
+    "email": (
+        '<path d="M2 4h20v16H2V4zm2 2v.51l8 5.33 8-5.33V6H4zm16 12V8.91l-8 5.33-8-5.33V18h16z"/>'
+    ),
+    "linkedin": (
+        '<path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM8.34 18.34H5.67V9.75h2.67v8.59zM7 8.58a1.55 1.55 0 1 1 0-3.1 1.55 1.55 0 0 1 0 3.1zm11.34 9.76h-2.67v-4.18c0-1-.02-2.28-1.39-2.28-1.39 0-1.6 1.09-1.6 2.21v4.25h-2.66V9.75h2.56v1.17h.04c.36-.68 1.23-1.39 2.53-1.39 2.7 0 3.19 1.78 3.19 4.09v4.72z"/>'
+    ),
+}
+
+
+def render_contact_btn(cid: str, label: str, theme_name: str) -> str:
     t = THEMES[theme_name]
     w, h = 292, 48
     lbl = esc(label)
+    icon_path = CONTACT_ICONS.get(cid, "")
+    icon_svg = f'<g transform="translate(18, 16) scale(0.68)" fill="{t["text"]}">{icon_path}</g>' if icon_path else ""
+    tx = 44 if icon_path else 20
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{lbl}">
   <rect width="{w}" height="{h}" fill="{t["bg"]}"/>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" fill="{t["surface"]}" stroke="{t["border_outer"]}" stroke-width="1.5"/>
-  <text x="20" y="28.5" fill="{t["text"]}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" letter-spacing="1.6">{lbl}</text>
-  <text x="{w - 20}" y="29" text-anchor="end" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="13" font-weight="700">↗</text>
+  {icon_svg}
+  <text x="{tx}" y="28.5" fill="{t["text"]}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" letter-spacing="1.6">{lbl}</text>
+  <text x="{w - 18}" y="29" text-anchor="end" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="13" font-weight="700">↗</text>
 </svg>
 '''
 
@@ -380,7 +427,7 @@ def main() -> None:
         (ASSETS_DIR / f"featured-{mode}.svg").write_text(render_featured(cfg, data, mode), encoding="utf-8")
         (ASSETS_DIR / f"telemetry-{mode}.svg").write_text(render_telemetry(cfg, data, mode), encoding="utf-8")
         for c in contacts:
-            (ASSETS_DIR / f'contact-{c["id"]}-{mode}.svg').write_text(render_contact_btn(c["label"], mode), encoding="utf-8")
+            (ASSETS_DIR / f'contact-{c["id"]}-{mode}.svg').write_text(render_contact_btn(c["id"], c["label"], mode), encoding="utf-8")
     print(f"[info] Wrote {6 + len(contacts) * 2} SVGs to {ASSETS_DIR}")
 
 

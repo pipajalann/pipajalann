@@ -2,6 +2,10 @@
   "username": "pipajalann",
   "displayName": "PIPAJALANN",
   "tagline": "Building raw, high-contrast interfaces & fast Linux systems.",
+  "about": [
+    "Developer drawn to raw brutalist geometry, zero-bloat Wayland desktops, and fast web apps.",
+    "Shipping fullstack tools with Python (FastAPI) & React, and native Linux shells with Rust, QML & Lua."
+  ],
   "meta": ["CACHYOS LINUX", "HYPRLAND LUA", "ID / UTC+7"],
   "accentColor": "#E51400",
   "excludeLanguageRepos": ["magang-udacoding-b15-afif"],
