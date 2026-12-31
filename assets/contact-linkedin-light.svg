@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="292" height="48" viewBox="0 0 292 48" role="img" aria-label="LINKEDIN">
+  <rect width="292" height="48" fill="#F4F3EF"/>
+  <rect x="0.75" y="0.75" width="290.5" height="46.5" fill="#ECEAE3" stroke="#141414" stroke-width="1.5"/>
+  <text x="20" y="28.5" fill="#0B0B0B" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="1.6">LINKEDIN</text>
+  <text x="272" y="29" text-anchor="end" fill="#5E5D57" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700">↗</text>
+</svg>

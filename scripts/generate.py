@@ -2,8 +2,11 @@
 """
 Minimal Architectural Brutalist GitHub Profile SVG Generator.
 Zero external dependencies (Python 3 stdlib only).
-Generates 2 clean, low-noise pure-0px blocks (Hero + Telemetry/Stack)
-in matching Dark & Light themes for GitHub Profile README.
+Generates clean, low-noise pure-0px Dark & Light SVGs:
+  - Hero
+  - Featured Repository (typographic)
+  - Telemetry & Tech Stack
+  - Clickable Contact Strip buttons (Instagram / Email / LinkedIn)
 """
 
 from __future__ import annotations
@@ -33,6 +36,8 @@ THEMES = {
         "text": "#F5F5F5",
         "muted": "#8C8C8C",
         "subtle": "#525252",
+        "inv_bg": "#F5F5F5",
+        "inv_fg": "#080808",
         "lang_ramp": ["#F0F0F0", "#A6A6A6", "#666666", "#3D3D3D"],
     },
     "light": {
@@ -43,6 +48,8 @@ THEMES = {
         "text": "#0B0B0B",
         "muted": "#5E5D57",
         "subtle": "#9E9C94",
+        "inv_bg": "#0B0B0B",
+        "inv_fg": "#F4F3EF",
         "lang_ramp": ["#141414", "#575652", "#94928B", "#C8C6BE"],
     },
 }
@@ -56,6 +63,14 @@ def fmt_num(n: int) -> str:
     if n >= 10000:
         return f"{n / 1000:.1f}K"
     return f"{n:,}"
+
+
+def truncate_line(text: str, max_chars: int) -> str:
+    clean = " ".join(text.strip().split())
+    if len(clean) <= max_chars:
+        return clean
+    cut = clean[: max_chars - 3].rsplit(" ", 1)[0].rstrip(",.-— ")
+    return (cut or clean[: max_chars - 3].rstrip()) + "..."
 
 
 def compute_streaks(days: list[dict[str, Any]]) -> tuple[int, int]:
@@ -82,9 +97,9 @@ def compute_streaks(days: list[dict[str, Any]]) -> tuple[int, int]:
     return (cur_s, max_s)
 
 
-def fetch_graphql(username: str, exclude_repos: set[str], token: str) -> dict[str, Any] | None:
+def fetch_graphql(username: str, featured_name: str, exclude_repos: set[str], token: str) -> dict[str, Any] | None:
     query = """
-    query($login: String!) {
+    query($login: String!, $repo: String!) {
       user(login: $login) {
         contributionsCollection {
           totalCommitContributions
@@ -109,10 +124,16 @@ def fetch_graphql(username: str, exclude_repos: set[str], token: str) -> dict[st
             }
           }
         }
+        repository(name: $repo) {
+          name
+          description
+          stargazerCount
+          latestRelease { tagName }
+        }
       }
     }
     """
-    payload = json.dumps({"query": query, "variables": {"login": username}}).encode()
+    payload = json.dumps({"query": query, "variables": {"login": username, "repo": featured_name}}).encode()
     req = urllib.request.Request(
         "https://api.github.com/graphql",
         data=payload,
@@ -152,6 +173,9 @@ def fetch_graphql(username: str, exclude_repos: set[str], token: str) -> dict[st
         top_langs = sorted(lang_bytes.items(), key=lambda kv: kv[1], reverse=True)[:5]
         languages = [{"name": k, "pct": round(v * 100.0 / total_bytes, 1)} for k, v in top_langs]
 
+        feat = user.get("repository") or {}
+        rel = (feat.get("latestRelease") or {}).get("tagName") or ""
+
         commits = int(cc.get("totalCommitContributions", 0)) + int(cc.get("restrictedContributionsCount", 0))
         return {
             "commits": commits,
@@ -159,13 +183,20 @@ def fetch_graphql(username: str, exclude_repos: set[str], token: str) -> dict[st
             "currentStreak": cur_streak,
             "maxStreak": max_streak,
             "languages": languages,
+            "featured": {
+                "name": feat.get("name") or featured_name,
+                "description": feat.get("description") or "",
+                "stars": int(feat.get("stargazerCount", 0)),
+                "release": rel,
+            },
         }
     except Exception as exc:
         print(f"[warn] GraphQL fetch failed: {exc}", file=sys.stderr)
         return None
 
 
-def fallback_telemetry() -> dict[str, Any]:
+def fallback_telemetry(cfg: dict[str, Any]) -> dict[str, Any]:
+    fcfg = cfg["featuredRepo"]
     return {
         "commits": 118,
         "publicRepos": 5,
@@ -178,6 +209,12 @@ def fallback_telemetry() -> dict[str, Any]:
             {"name": "Lua", "pct": 8.2},
             {"name": "Shell", "pct": 6.6},
         ],
+        "featured": {
+            "name": fcfg["name"],
+            "description": fcfg["fallbackDescription"],
+            "stars": 1,
+            "release": fcfg["fallbackRelease"],
+        },
     }
 
 
@@ -193,14 +230,47 @@ def render_hero(cfg: dict[str, Any], theme_name: str) -> str:
   <rect width="{w}" height="{h}" fill="{t["bg"]}"/>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" fill="{t["surface"]}" stroke="{t["border_outer"]}" stroke-width="1.5"/>
 
-  <!-- Single subtle architectural accent bar -->
   <rect x="36" y="34" width="4" height="52" fill="{accent}"/>
   <text x="54" y="80" fill="{t["text"]}" font-family="{FONT_SANS}" font-size="48" font-weight="900" letter-spacing="2.5">{name}</text>
   <text x="36" y="114" fill="{t["muted"]}" font-family="{FONT_SANS}" font-size="14.5" letter-spacing="0.2">{tagline}</text>
 
-  <!-- Quiet bottom hairline & single metadata strip -->
   <line x1="0" y1="136" x2="{w}" y2="136" stroke="{t["border"]}" stroke-width="1"/>
   <text x="36" y="161" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="11" letter-spacing="1.4">{meta_str}</text>
+</svg>
+'''
+
+
+def render_featured(cfg: dict[str, Any], data: dict[str, Any], theme_name: str) -> str:
+    t = THEMES[theme_name]
+    accent = cfg.get("accentColor", "#E51400")
+    w, h = 900, 138
+    fcfg = cfg["featuredRepo"]
+    fdata = data.get("featured") or {}
+
+    repo_name = esc(fdata.get("name") or fcfg["name"])
+    raw_desc = fdata.get("description") or fcfg["fallbackDescription"]
+    desc = esc(truncate_line(raw_desc, 88))
+    rel = esc(fdata.get("release") or fcfg["fallbackRelease"])
+    stars = fmt_num(int(fdata.get("stars", 0)))
+    stack = esc(fcfg.get("stack", "RUST · QML · LUA"))
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Featured Repository {repo_name}">
+  <rect width="{w}" height="{h}" fill="{t["bg"]}"/>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" fill="{t["surface"]}" stroke="{t["border_outer"]}" stroke-width="1.5"/>
+
+  <!-- Left: Clean Typographic Repo Dossier -->
+  <text x="36" y="34" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10" letter-spacing="1.5">FEATURED WM</text>
+  <rect x="132" y="21" width="54" height="17" fill="{accent}"/>
+  <text x="159" y="33" text-anchor="middle" fill="#FFFFFF" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="0.6">{rel}</text>
+
+  <text x="36" y="74" fill="{t["text"]}" font-family="{FONT_SANS}" font-size="28" font-weight="900" letter-spacing="0.4">{repo_name}</text>
+  <text x="36" y="106" fill="{t["muted"]}" font-family="{FONT_SANS}" font-size="13.5">{desc}</text>
+
+  <!-- Right: Minimal Spec & Open CTA -->
+  <line x1="664" y1="0" x2="664" y2="{h}" stroke="{t["border"]}" stroke-width="1"/>
+  <text x="692" y="38" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10" letter-spacing="1.2">★ {stars}   ·   {stack}</text>
+  <rect x="692" y="74" width="172" height="34" fill="{t["inv_bg"]}"/>
+  <text x="778" y="95.5" text-anchor="middle" fill="{t["inv_fg"]}" font-family="{FONT_MONO}" font-size="11" font-weight="800" letter-spacing="1.3">OPEN ↗</text>
 </svg>
 '''
 
@@ -228,7 +298,6 @@ def render_telemetry(cfg: dict[str, Any], data: dict[str, Any], theme_name: str)
             f'<text x="{x + 36:.1f}" y="76" fill="{t["text"]}" font-family="{FONT_MONO}" font-size="36" font-weight="800" letter-spacing="-0.5">{esc(val)}</text>'
         )
 
-    # Language bar (8px crisp 0px segments)
     langs = (data.get("languages") or [{"name": "Rust", "pct": 100.0}])[:5]
     total_pct = sum(l["pct"] for l in langs) or 100.0
     bar_x, bar_y, bar_w, bar_h = 36, 114, w - 72, 8
@@ -263,18 +332,28 @@ def render_telemetry(cfg: dict[str, Any], data: dict[str, Any], theme_name: str)
   <rect width="{w}" height="{h}" fill="{t["bg"]}"/>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" fill="{t["surface"]}" stroke="{t["border_outer"]}" stroke-width="1.5"/>
 
-  <!-- Top Row: 3 Core Metrics -->
   {"".join(stat_svg)}
 
-  <!-- Middle Row: Language Distribution -->
   <line x1="0" y1="96" x2="{w}" y2="96" stroke="{t["border"]}" stroke-width="1"/>
   {"".join(segs)}
   {"".join(legends)}
 
-  <!-- Bottom Row: Flat Tech Stack Strip -->
   <line x1="0" y1="168" x2="{w}" y2="168" stroke="{t["border"]}" stroke-width="1"/>
   <text x="36" y="200" fill="{t["text"]}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" letter-spacing="1.1">{stack_str}</text>
   <text x="{w - 36}" y="200" text-anchor="end" fill="{t["subtle"]}" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="0.8">{updated}</text>
+</svg>
+'''
+
+
+def render_contact_btn(label: str, theme_name: str) -> str:
+    t = THEMES[theme_name]
+    w, h = 292, 48
+    lbl = esc(label)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{lbl}">
+  <rect width="{w}" height="{h}" fill="{t["bg"]}"/>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" fill="{t["surface"]}" stroke="{t["border_outer"]}" stroke-width="1.5"/>
+  <text x="20" y="28.5" fill="{t["text"]}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" letter-spacing="1.6">{lbl}</text>
+  <text x="{w - 20}" y="29" text-anchor="end" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="13" font-weight="700">↗</text>
 </svg>
 '''
 
@@ -288,17 +367,21 @@ def main() -> None:
     token = os.environ.get("GITHUB_TOKEN", "").strip()
     data = None
     if not offline and token:
-        data = fetch_graphql(cfg["username"], exclude, token)
+        data = fetch_graphql(cfg["username"], cfg["featuredRepo"]["name"], exclude, token)
     if data is None:
-        data = fallback_telemetry()
+        data = fallback_telemetry(cfg)
         print("[info] Generated using offline/fallback telemetry.")
     else:
         print(f"[info] Live telemetry synced for @{cfg['username']}: {data['commits']} commits, {data['publicRepos']} repos.")
 
+    contacts = cfg.get("contacts", [])
     for mode in ("dark", "light"):
         (ASSETS_DIR / f"hero-{mode}.svg").write_text(render_hero(cfg, mode), encoding="utf-8")
+        (ASSETS_DIR / f"featured-{mode}.svg").write_text(render_featured(cfg, data, mode), encoding="utf-8")
         (ASSETS_DIR / f"telemetry-{mode}.svg").write_text(render_telemetry(cfg, data, mode), encoding="utf-8")
-    print(f"[info] Wrote 4 SVGs to {ASSETS_DIR}")
+        for c in contacts:
+            (ASSETS_DIR / f'contact-{c["id"]}-{mode}.svg').write_text(render_contact_btn(c["label"], mode), encoding="utf-8")
+    print(f"[info] Wrote {6 + len(contacts) * 2} SVGs to {ASSETS_DIR}")
 
 
 if __name__ == "__main__":

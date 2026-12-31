@@ -5,6 +5,12 @@
   "meta": ["CACHYOS LINUX", "HYPRLAND LUA", "ID / UTC+7"],
   "accentColor": "#E51400",
   "excludeLanguageRepos": ["magang-udacoding-b15-afif"],
+  "featuredRepo": {
+    "name": "metro-hyprland-dotfiles",
+    "fallbackDescription": "Pure flat 0px Wayland desktop shell — Hyprland Lua, Quickshell QML, zero-crate Rust & Tailscale PWA.",
+    "fallbackRelease": "v0.6.0",
+    "stack": "RUST · QML · LUA"
+  },
   "stack": [
     "PYTHON (FASTAPI)",
     "REACT",
@@ -12,5 +18,10 @@
     "QML / QT6",
     "LUA",
     "LINUX"
+  ],
+  "contacts": [
+    { "id": "instagram", "label": "INSTAGRAM" },
+    { "id": "email", "label": "EMAIL" },
+    { "id": "linkedin", "label": "LINKEDIN" }
   ]
 }
