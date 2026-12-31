@@ -1,41 +1,16 @@
 {
   "username": "pipajalann",
   "displayName": "PIPAJALANN",
-  "indexLabel": "01 // PROFILE — ARCH / WAYLAND",
-  "status": "BUILDING",
-  "tagline": "CRAFTING RAW, HIGH-CONTRAST INTERFACES & LOW-OVERHEAD LINUX SYSTEMS.",
-  "meta": [
-    { "label": "SYSTEM", "value": "CACHYOS LINUX" },
-    { "label": "COMPOSITOR", "value": "HYPRLAND LUA" },
-    { "label": "AESTHETIC", "value": "BRUTALISM / 0PX" },
-    { "label": "ZONE", "value": "ID // UTC+7" }
-  ],
+  "tagline": "Building raw, high-contrast interfaces & fast Linux systems.",
+  "meta": ["CACHYOS LINUX", "HYPRLAND LUA", "ID / UTC+7"],
   "accentColor": "#E51400",
-  "featuredRepo": {
-    "name": "metro-hyprland-dotfiles",
-    "fallbackDescription": "Pure flat 0px desktop shell for Hyprland 0.57+ Lua & Quickshell with a single zero-crate Rust engine and Tailscale Phone PWA.",
-    "fallbackRelease": "v0.6.0",
-    "stack": "RUST · QML · LUA",
-    "tags": ["0PX GEOMETRY", "ZERO-CRATE RUST", "HYPRLAND LUA", "TAILSCALE PWA"]
-  },
-  "stackGroups": [
-    {
-      "title": "WEB // FULLSTACK",
-      "items": [
-        { "name": "PYTHON", "sub": "FASTAPI", "primary": true },
-        { "name": "REACT", "sub": "FRONTEND UI", "primary": true },
-        { "name": "JAVASCRIPT", "sub": "ES / DOM" },
-        { "name": "HTML & CSS", "sub": "RAW 0PX UI" }
-      ]
-    },
-    {
-      "title": "SYSTEM // WM & NATIVE",
-      "items": [
-        { "name": "RUST", "sub": "ZERO-CRATE", "primary": true },
-        { "name": "QML / QT6", "sub": "QUICKSHELL", "primary": true },
-        { "name": "LUA", "sub": "HYPRLAND 0.57+" },
-        { "name": "BASH / FISH", "sub": "LINUX / WAYLAND" }
-      ]
-    }
+  "excludeLanguageRepos": ["magang-udacoding-b15-afif"],
+  "stack": [
+    "PYTHON (FASTAPI)",
+    "REACT",
+    "RUST",
+    "QML / QT6",
+    "LUA",
+    "LINUX"
   ]
 }
