@@ -1,25 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="256" viewBox="0 0 900 256" role="img" aria-label="PIPAJALANN">
-  <style>
-    @keyframes barPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.42; } }
-    @keyframes cursorBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-    @keyframes revealUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    .accent-bar { animation: barPulse 3.6s ease-in-out infinite; }
-    .blink { animation: cursorBlink 1.1s steps(1, end) infinite; }
-    .rev1 { animation: revealUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
-    .rev2 { animation: revealUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
-  </style>
+  <defs>
+    <clipPath id="hero-scan-light">
+      <rect x="1.5" y="210" width="897" height="4"/>
+    </clipPath>
+  </defs>
   <rect width="900" height="256" fill="#F4F3EF"/>
   <rect x="0.75" y="0.75" width="898.5" height="254.5" fill="#ECEAE3" stroke="#141414" stroke-width="1.5"/>
 
-  <rect class="accent-bar" x="36" y="34" width="4" height="52" fill="#E51400"/>
-  <g class="rev1">
-    <text x="54" y="80" fill="#0B0B0B" font-family="'Helvetica Neue', 'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="48" font-weight="900" letter-spacing="2.5">PIPAJALANN</text>
-    <text x="36" y="114" fill="#5E5D57" font-family="'Helvetica Neue', 'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="14.5" letter-spacing="0.2">Building raw, high-contrast interfaces &amp; fast Linux systems.</text>
-  </g>
+  <!-- Breathing brutalist vertical accent bar -->
+  <rect x="36" y="34" width="4" height="52" fill="#E51400">
+    <animate attributeName="opacity" values="1;0.25;1" dur="2.6s" repeatCount="indefinite"/>
+  </rect>
+  <text x="54" y="80" fill="#0B0B0B" font-family="'Helvetica Neue', 'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="48" font-weight="900" letter-spacing="2.5">PIPAJALANN</text>
+  <text x="36" y="114" fill="#5E5D57" font-family="'Helvetica Neue', 'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="14.5" letter-spacing="0.2">Building raw, high-contrast interfaces &amp; fast Linux systems.</text>
 
-  <g class="rev2"><line x1="0" y1="136" x2="900" y2="136" stroke="#D1CFC7" stroke-width="1"/><text x="64" y="164" text-anchor="middle" fill="#5E5D57" font-family="'Helvetica Neue', 'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="17" font-weight="800" letter-spacing="1.6">ABOUT</text><text x="63" y="198" text-anchor="middle" fill="#0B0B0B" font-family="'Helvetica Neue', 'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="42" font-weight="900" letter-spacing="-0.5">ME</text><line x1="126" y1="136" x2="126" y2="212" stroke="#D1CFC7" stroke-width="1"/><text x="150" y="169" fill="#0B0B0B" font-family="'Helvetica Neue', 'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.5" opacity="0.88">Developer drawn to raw brutalist geometry, zero-bloat Wayland desktops, and fast web apps.</text><text x="150" y="191" fill="#0B0B0B" font-family="'Helvetica Neue', 'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.5" opacity="0.88">Shipping fullstack tools with Python (FastAPI) &amp; React, and native Linux shells with Rust, QML &amp; Lua.</text></g>
+  <line x1="0" y1="136" x2="900" y2="136" stroke="#D1CFC7" stroke-width="1"/><text x="64" y="164" text-anchor="middle" fill="#5E5D57" font-family="'Helvetica Neue', 'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="17" font-weight="800" letter-spacing="1.6">ABOUT</text><text x="63" y="198" text-anchor="middle" fill="#0B0B0B" font-family="'Helvetica Neue', 'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="42" font-weight="900" letter-spacing="-0.5">ME</text><line x1="126" y1="136" x2="126" y2="212" stroke="#D1CFC7" stroke-width="1"/><text x="150" y="169" fill="#0B0B0B" font-family="'Helvetica Neue', 'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.5" opacity="0.88">Developer drawn to raw brutalist geometry, zero-bloat Wayland desktops, and fast web apps.</text><text x="150" y="191" fill="#0B0B0B" font-family="'Helvetica Neue', 'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.5" opacity="0.88">Shipping fullstack tools with Python (FastAPI) &amp; React, and native Linux shells with Rust, QML &amp; Lua.</text>
 
   <line x1="0" y1="212" x2="900" y2="212" stroke="#D1CFC7" stroke-width="1"/>
-  <text x="36" y="239" fill="#5E5D57" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.4">CACHYOS LINUX   ·   HYPRLAND LUA   ·   ID / UTC+7<tspan class="blink" fill="#E51400"> _</tspan></text>
+  <!-- Gliding subtle architectural scan hairline -->
+  <g clip-path="url(#hero-scan-light)">
+    <rect x="-120" y="211.5" width="120" height="1.5" fill="#0B0B0B" opacity="0.55">
+      <animate attributeName="x" from="-120" to="940" dur="4.2s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <text x="36" y="239" fill="#5E5D57" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.4">CACHYOS LINUX   ·   HYPRLAND LUA   ·   ID / UTC+7</text>
+  <rect x="372.8" y="228" width="7" height="13" fill="#E51400">
+    <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.49;0.5;1" dur="1.05s" repeatCount="indefinite"/>
+  </rect>
 </svg>

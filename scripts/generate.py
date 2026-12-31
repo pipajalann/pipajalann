@@ -246,30 +246,40 @@ def render_hero(cfg: dict[str, Any], theme_name: str) -> str:
         meta_line_y = 212
         h = 256
 
+    # Position blinking solid red terminal block cursor neatly after meta_str
+    cursor_x = 36 + len(meta_str) * 6.75 + 6
+    scan_col = "#FFFFFF" if theme_name == "dark" else "#0B0B0B"
+    scan_clip = f"hero-scan-{theme_name}"
+
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{name}">
-  <style>
-    @keyframes barPulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.42; }} }}
-    @keyframes cursorBlink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
-    @keyframes revealUp {{ from {{ opacity: 0; transform: translateY(6px); }} to {{ opacity: 1; transform: translateY(0); }} }}
-    .accent-bar {{ animation: barPulse 3.6s ease-in-out infinite; }}
-    .blink {{ animation: cursorBlink 1.1s steps(1, end) infinite; }}
-    .rev1 {{ animation: revealUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }}
-    .rev2 {{ animation: revealUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }}
-    @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
-  </style>
+  <defs>
+    <clipPath id="{scan_clip}">
+      <rect x="1.5" y="{meta_line_y - 2}" width="{w - 3}" height="4"/>
+    </clipPath>
+  </defs>
   <rect width="{w}" height="{h}" fill="{t["bg"]}"/>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" fill="{t["surface"]}" stroke="{t["border_outer"]}" stroke-width="1.5"/>
 
-  <rect class="accent-bar" x="36" y="34" width="4" height="52" fill="{accent}"/>
-  <g class="rev1">
-    <text x="54" y="80" fill="{t["text"]}" font-family="{FONT_SANS}" font-size="48" font-weight="900" letter-spacing="2.5">{name}</text>
-    <text x="36" y="114" fill="{t["muted"]}" font-family="{FONT_SANS}" font-size="14.5" letter-spacing="0.2">{tagline}</text>
-  </g>
+  <!-- Breathing brutalist vertical accent bar -->
+  <rect x="36" y="34" width="4" height="52" fill="{accent}">
+    <animate attributeName="opacity" values="1;0.25;1" dur="2.6s" repeatCount="indefinite"/>
+  </rect>
+  <text x="54" y="80" fill="{t["text"]}" font-family="{FONT_SANS}" font-size="48" font-weight="900" letter-spacing="2.5">{name}</text>
+  <text x="36" y="114" fill="{t["muted"]}" font-family="{FONT_SANS}" font-size="14.5" letter-spacing="0.2">{tagline}</text>
 
-  <g class="rev2">{about_svg}</g>
+  {about_svg}
 
   <line x1="0" y1="{meta_line_y}" x2="{w}" y2="{meta_line_y}" stroke="{t["border"]}" stroke-width="1"/>
-  <text x="36" y="{meta_line_y + 27}" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="11" letter-spacing="1.4">{meta_str}<tspan class="blink" fill="{accent}"> _</tspan></text>
+  <!-- Gliding subtle architectural scan hairline -->
+  <g clip-path="url(#{scan_clip})">
+    <rect x="-120" y="{meta_line_y - 0.5}" width="120" height="1.5" fill="{scan_col}" opacity="0.55">
+      <animate attributeName="x" from="-120" to="{w + 40}" dur="4.2s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <text x="36" y="{meta_line_y + 27}" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="11" letter-spacing="1.4">{meta_str}</text>
+  <rect x="{cursor_x:.1f}" y="{meta_line_y + 16}" width="7" height="13" fill="{accent}">
+    <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.49;0.5;1" dur="1.05s" repeatCount="indefinite"/>
+  </rect>
 </svg>
 '''
 
@@ -297,20 +307,15 @@ def render_featured(cfg: dict[str, Any], data: dict[str, Any], theme_name: str) 
     stars_w = len(stars) * 8
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Featured Repository {repo_name}">
-  <style>
-    @keyframes arrowNudge {{ 0%, 72%, 100% {{ transform: translate(0, 0); }} 84% {{ transform: translate(3px, -2.5px); }} }}
-    @keyframes badgePulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.72; }} }}
-    .nudge {{ display: inline-block; animation: arrowNudge 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }}
-    .rel-badge {{ animation: badgePulse 4s ease-in-out infinite; }}
-    @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
-  </style>
   <rect width="{w}" height="{h}" fill="{t["bg"]}"/>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" fill="{t["surface"]}" stroke="{t["border_outer"]}" stroke-width="1.5"/>
 
   <!-- Left: Clean Typographic Repo Dossier -->
   <text x="36" y="34" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10" letter-spacing="1.5">FEATURED WM</text>
-  <g class="rel-badge">
-    <rect x="132" y="21" width="54" height="17" fill="{accent}"/>
+  <g>
+    <rect x="132" y="21" width="54" height="17" fill="{accent}">
+      <animate attributeName="opacity" values="1;0.45;1" dur="2.6s" repeatCount="indefinite"/>
+    </rect>
     <text x="159" y="33" text-anchor="middle" fill="#FFFFFF" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="0.6">{rel}</text>
   </g>
 
@@ -324,7 +329,8 @@ def render_featured(cfg: dict[str, Any], data: dict[str, Any], theme_name: str) 
   <text x="{726 + stars_w}" y="38" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10" letter-spacing="1.1">·  {stack}</text>
   <rect x="692" y="74" width="172" height="34" fill="{t["inv_bg"]}"/>
   <text x="770" y="95.5" text-anchor="middle" fill="{t["inv_fg"]}" font-family="{FONT_MONO}" font-size="11" font-weight="800" letter-spacing="1.3">OPEN</text>
-  <g class="nudge">
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 0;4 -3;0 0" keyTimes="0;0.65;0.82;1" dur="2.4s" repeatCount="indefinite"/>
     <text x="804" y="95.5" text-anchor="middle" fill="{t["inv_fg"]}" font-family="{FONT_MONO}" font-size="12" font-weight="800">↗</text>
   </g>
 </svg>
@@ -381,21 +387,27 @@ def render_telemetry(cfg: dict[str, Any], data: dict[str, Any], theme_name: str)
             f'<text x="{lx + 14 + len(lname) * 6.8 + 7:.1f}" y="146" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10">{lang["pct"]:.1f}%</text>'
         )
 
+    clip_id = f"bar-clip-{theme_name}"
+    glint_col = "#FFFFFF" if theme_name == "dark" else "#FFFFFF"
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="GitHub Telemetry">
-  <style>
-    @keyframes barGrow {{ from {{ transform: scaleX(0); }} to {{ transform: scaleX(1); }} }}
-    @keyframes statIn {{ from {{ opacity: 0; transform: translateY(5px); }} to {{ opacity: 1; transform: translateY(0); }} }}
-    .lang-bar {{ transform-box: fill-box; transform-origin: left center; animation: barGrow 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }}
-    .stat-row {{ animation: statIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }}
-    @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
-  </style>
+  <defs>
+    <clipPath id="{clip_id}">
+      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}"/>
+    </clipPath>
+  </defs>
   <rect width="{w}" height="{h}" fill="{t["bg"]}"/>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" fill="{t["surface"]}" stroke="{t["border_outer"]}" stroke-width="1.5"/>
 
-  <g class="stat-row">{"".join(stat_svg)}</g>
+  {"".join(stat_svg)}
 
   <line x1="0" y1="96" x2="{w}" y2="96" stroke="{t["border"]}" stroke-width="1"/>
-  <g class="lang-bar">{"".join(segs)}</g>
+  <g clip-path="url(#{clip_id})">
+    {"".join(segs)}
+    <!-- Crisp continuous architectural sweep across language bar -->
+    <rect x="{bar_x - 80}" y="{bar_y}" width="64" height="{bar_h}" fill="{glint_col}" opacity="0.32">
+      <animate attributeName="x" from="{bar_x - 80}" to="{bar_x + bar_w + 40}" dur="3.4s" repeatCount="indefinite"/>
+    </rect>
+  </g>
   {"".join(legends)}
 </svg>
 '''
@@ -430,18 +442,17 @@ def render_stack(cfg: dict[str, Any], theme_name: str) -> str:
             is_pri = bool(it.get("primary", False))
             blocks.append(f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cw:.1f}" height="{ch:.1f}" fill="{chip_bg}"/>')
             if is_pri:
-                delay = f"{(gi * 2 + idx) * 0.45:.2f}s"
-                blocks.append(f'<rect class="pri-bar" style="animation-delay:{delay}" x="{cx:.1f}" y="{cy:.1f}" width="3" height="{ch:.1f}" fill="{accent}"/>')
+                begin = f"{(gi * 2 + idx) * 0.45:.2f}s"
+                blocks.append(
+                    f'<rect x="{cx:.1f}" y="{cy:.1f}" width="3" height="{ch:.1f}" fill="{accent}">'
+                    f'<animate attributeName="opacity" values="1;0.2;1" begin="{begin}" dur="2.8s" repeatCount="indefinite"/>'
+                    f'</rect>'
+                )
             blocks.append(
                 f'<text x="{cx + cw / 2 + (1.5 if is_pri else 0):.1f}" y="{cy + 22.5:.1f}" text-anchor="middle" fill="{t["text"]}" font-family="{FONT_MONO}" font-size="11" font-weight="800" letter-spacing="0.8">{esc(it["name"])}</text>'
             )
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Tech Stack">
-  <style>
-    @keyframes scanPulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.30; }} }}
-    .pri-bar {{ animation: scanPulse 4.2s ease-in-out infinite; }}
-    @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
-  </style>
   <rect width="{w}" height="{h}" fill="{t["bg"]}"/>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" fill="{t["surface"]}" stroke="{t["border_outer"]}" stroke-width="1.5"/>
   {"".join(blocks)}
@@ -469,19 +480,15 @@ def render_contact_btn(cid: str, label: str, theme_name: str) -> str:
     icon_path = CONTACT_ICONS.get(cid, "")
     icon_svg = f'<g transform="translate(18, 16) scale(0.68)" fill="{t["text"]}">{icon_path}</g>' if icon_path else ""
     tx = 44 if icon_path else 20
-    delay_map = {"instagram": "0s", "email": "0.5s", "linkedin": "1.0s"}
-    delay = delay_map.get(cid, "0s")
+    delay_map = {"instagram": "0s", "email": "0.7s", "linkedin": "1.4s"}
+    begin = delay_map.get(cid, "0s")
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{lbl}">
-  <style>
-    @keyframes arrowHop {{ 0%, 78%, 100% {{ transform: translate(0, 0); }} 88% {{ transform: translate(2.5px, -2px); }} }}
-    .hop {{ animation: arrowHop 4.8s cubic-bezier(0.22, 1, 0.36, 1) {delay} infinite; }}
-    @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
-  </style>
   <rect width="{w}" height="{h}" fill="{t["bg"]}"/>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" fill="{t["surface"]}" stroke="{t["border_outer"]}" stroke-width="1.5"/>
   {icon_svg}
   <text x="{tx}" y="28.5" fill="{t["text"]}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" letter-spacing="1.6">{lbl}</text>
-  <g class="hop">
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 0;3 -2.5;0 0" keyTimes="0;0.72;0.86;1" begin="{begin}" dur="3.4s" repeatCount="indefinite"/>
     <text x="{w - 18}" y="29" text-anchor="end" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="13" font-weight="700">↗</text>
   </g>
 </svg>
