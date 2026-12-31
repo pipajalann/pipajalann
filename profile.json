@@ -15,13 +15,25 @@
     "fallbackRelease": "v0.6.0",
     "stack": "RUST · QML · LUA"
   },
-  "stack": [
-    "PYTHON (FASTAPI)",
-    "REACT",
-    "RUST",
-    "QML / QT6",
-    "LUA",
-    "LINUX"
+  "stackGroups": [
+    {
+      "title": "WEB STACK",
+      "items": [
+        { "name": "PYTHON (FASTAPI)", "primary": true },
+        { "name": "REACT", "primary": true },
+        { "name": "JAVASCRIPT", "primary": false },
+        { "name": "HTML & CSS", "primary": false }
+      ]
+    },
+    {
+      "title": "WM & SYSTEM",
+      "items": [
+        { "name": "RUST", "primary": true },
+        { "name": "QML / QT6", "primary": true },
+        { "name": "HYPRLAND LUA", "primary": false },
+        { "name": "LINUX / BASH", "primary": false }
+      ]
+    }
   ],
   "contacts": [
     { "id": "instagram", "label": "INSTAGRAM" },

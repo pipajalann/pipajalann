@@ -374,40 +374,40 @@ def render_stack(cfg: dict[str, Any], theme_name: str) -> str:
     t = THEMES[theme_name]
     accent = cfg.get("accentColor", "#E51400")
     chip_bg = "#171717" if theme_name == "dark" else "#DFDDD5"
-    w, h = 900, 96
+    w, h = 900, 146
+    mid = w // 2  # 450
 
-    stack_items = cfg.get("stack", [])
-    n_items = max(1, len(stack_items))
-    gap = 8.0
-    weights = [max(7.0, len(s) + 3.5) for s in stack_items]
-    total_w = sum(weights)
-    avail_w = (w - 72) - gap * (n_items - 1)
-    stack_svg = []
-    sx = 36.0
-    sy = 44.0
-    sh = 34.0
-    for idx, item in enumerate(stack_items):
-        cw = (weights[idx] / total_w) * avail_w
-        if idx == n_items - 1:
-            cw = (w - 36.0) - sx
-        is_primary = idx < 4
-        stack_svg.append(f'<rect x="{sx:.1f}" y="{sy:.1f}" width="{cw:.1f}" height="{sh:.1f}" fill="{chip_bg}"/>')
-        if is_primary:
-            stack_svg.append(f'<rect x="{sx:.1f}" y="{sy:.1f}" width="3" height="{sh:.1f}" fill="{accent}"/>')
-        stack_svg.append(
-            f'<text x="{sx + cw / 2 + (1.5 if is_primary else 0):.1f}" y="{sy + 21.5:.1f}" text-anchor="middle" fill="{t["text"]}" font-family="{FONT_MONO}" font-size="10.5" font-weight="800" letter-spacing="0.8">{esc(item)}</text>'
+    groups = cfg.get("stackGroups", [])[:2]
+    blocks = [f'<line x1="{mid}" y1="0" x2="{mid}" y2="{h}" stroke="{t["border"]}" stroke-width="1"/>']
+
+    for gi, grp in enumerate(groups):
+        gx = 0 if gi == 0 else mid
+        pad = 36
+        inner_w = mid - pad * 2  # 378px
+        blocks.append(
+            f'<text x="{gx + pad}" y="31" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="1.5">{esc(grp["title"])}</text>'
         )
-        sx += cw + gap
-
-    updated = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+        items = grp.get("items", [])[:4]
+        gap = 8.0
+        cw = (inner_w - gap) / 2.0  # 185px
+        ch = 36.0
+        for idx, it in enumerate(items):
+            col = idx % 2
+            row = idx // 2
+            cx = gx + pad + col * (cw + gap)
+            cy = 44.0 + row * (ch + gap)
+            is_pri = bool(it.get("primary", False))
+            blocks.append(f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cw:.1f}" height="{ch:.1f}" fill="{chip_bg}"/>')
+            if is_pri:
+                blocks.append(f'<rect x="{cx:.1f}" y="{cy:.1f}" width="3" height="{ch:.1f}" fill="{accent}"/>')
+            blocks.append(
+                f'<text x="{cx + cw / 2 + (1.5 if is_pri else 0):.1f}" y="{cy + 22.5:.1f}" text-anchor="middle" fill="{t["text"]}" font-family="{FONT_MONO}" font-size="11" font-weight="800" letter-spacing="0.8">{esc(it["name"])}</text>'
+            )
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Tech Stack">
   <rect width="{w}" height="{h}" fill="{t["bg"]}"/>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" fill="{t["surface"]}" stroke="{t["border_outer"]}" stroke-width="1.5"/>
-
-  <text x="36" y="29" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="1.5">TECH STACK</text>
-  <text x="{w - 36}" y="29" text-anchor="end" fill="{t["subtle"]}" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="0.8">SYNC {updated}</text>
-  {"".join(stack_svg)}
+  {"".join(blocks)}
 </svg>
 '''
 
@@ -462,8 +462,8 @@ def main() -> None:
     for mode in ("dark", "light"):
         (ASSETS_DIR / f"hero-{mode}.svg").write_text(render_hero(cfg, mode), encoding="utf-8")
         (ASSETS_DIR / f"featured-{mode}.svg").write_text(render_featured(cfg, data, mode), encoding="utf-8")
-        (ASSETS_DIR / f"telemetry-{mode}.svg").write_text(render_telemetry(cfg, data, mode), encoding="utf-8")
-        (ASSETS_DIR / f"stack-{mode}.svg").write_text(render_stack(cfg, mode), encoding="utf-8")
+        (ASSETS_DIR / f"stats-{mode}.svg").write_text(render_telemetry(cfg, data, mode), encoding="utf-8")
+        (ASSETS_DIR / f"stack-v2-{mode}.svg").write_text(render_stack(cfg, mode), encoding="utf-8")
         for c in contacts:
             (ASSETS_DIR / f'contact-{c["id"]}-{mode}.svg').write_text(render_contact_btn(c["id"], c["label"], mode), encoding="utf-8")
     print(f"[info] Wrote {8 + len(contacts) * 2} SVGs to {ASSETS_DIR}")

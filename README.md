@@ -15,15 +15,15 @@
 </a>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/telemetry-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg" />
-  <img src="./assets/telemetry-dark.svg" alt="GitHub Stats" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg" />
+  <img src="./assets/stats-dark.svg" alt="GitHub Stats" width="100%" />
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
-  <img src="./assets/stack-dark.svg" alt="Tech Stack" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-v2-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-v2-light.svg" />
+  <img src="./assets/stack-v2-dark.svg" alt="Web & WM Tech Stack" width="100%" />
 </picture>
 
 <!-- Ganti URL Instagram, Email, dan LinkedIn kamu di bawah ini -->
