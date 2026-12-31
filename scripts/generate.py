@@ -597,6 +597,57 @@ def render_featured(cfg: dict[str, Any], data: dict[str, Any], theme_name: str) 
 '''
 
 
+def render_stack(cfg: dict[str, Any], theme_name: str) -> str:
+    t = THEMES[theme_name]
+    accent = cfg.get("accentColor", "#E51400")
+    w, h = 900, 212
+    groups = cfg.get("stackGroups", [])[:2]
+
+    blocks = []
+    mid_x = w // 2  # 450
+    blocks.append(f'<line x1="{mid_x}" y1="48" x2="{mid_x}" y2="{h-16}" stroke="{t["border"]}" stroke-width="1"/>')
+
+    for gi, grp in enumerate(groups):
+        gx = 16 if gi == 0 else mid_x
+        gw = mid_x - 16
+        blocks.append(
+            f'<text x="{gx + 16}" y="70" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="1.2">{esc(grp["title"])}</text>'
+        )
+        items = grp.get("items", [])[:4]
+        cell_w = (gw - 40) / 2.0  # 197px each
+        cell_h = 46
+        for idx, it in enumerate(items):
+            col = idx % 2
+            row = idx // 2
+            cx = gx + 16 + col * (cell_w + 8)
+            cy = 82 + row * (cell_h + 8)
+            is_pri = bool(it.get("primary", False))
+            blocks.append(
+                f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell_w:.1f}" height="{cell_h}" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1"/>'
+            )
+            if is_pri:
+                blocks.append(f'<rect x="{cx:.1f}" y="{cy:.1f}" width="4" height="{cell_h}" fill="{accent}"/>')
+            tx = cx + (14 if is_pri else 12)
+            blocks.append(
+                f'<text x="{tx:.1f}" y="{cy + 20:.1f}" fill="{t["text"]}" font-family="{FONT_MONO}" font-size="12" font-weight="800" letter-spacing="0.6">{esc(it["name"])}</text>'
+                f'<text x="{tx:.1f}" y="{cy + 36:.1f}" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="0.8">{esc(it["sub"])}</text>'
+            )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Tech Stack Matrix">
+  <rect width="{w}" height="{h}" fill="{t["bg"]}"/>
+  <rect x="16" y="16" width="{w-32}" height="{h-32}" fill="{t["surface"]}" stroke="{t["border_strong"]}" stroke-width="1.5"/>
+
+  <!-- Top Structural Strip -->
+  <rect x="16" y="16" width="{w-32}" height="32" fill="{t["surface2"]}"/>
+  <line x1="16" y1="48" x2="{w-16}" y2="48" stroke="{t["border"]}" stroke-width="1"/>
+  <text x="30" y="36" fill="{t["text"]}" font-family="{FONT_MONO}" font-size="11" font-weight="700" letter-spacing="1.4">05 // STACK MATRIX</text>
+  <text x="{w-30}" y="36" text-anchor="end" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="10" letter-spacing="1.2">WEB &amp; LINUX ENGINEERING</text>
+
+  {"".join(blocks)}
+</svg>
+'''
+
+
 def main() -> None:
     cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
@@ -617,7 +668,8 @@ def main() -> None:
         (ASSETS_DIR / f"stats-{mode}.svg").write_text(render_stats(cfg, data, mode), encoding="utf-8")
         (ASSETS_DIR / f"activity-{mode}.svg").write_text(render_activity(cfg, data, mode), encoding="utf-8")
         (ASSETS_DIR / f"featured-{mode}.svg").write_text(render_featured(cfg, data, mode), encoding="utf-8")
-    print(f"[info] Wrote 8 SVGs to {ASSETS_DIR}")
+        (ASSETS_DIR / f"stack-{mode}.svg").write_text(render_stack(cfg, mode), encoding="utf-8")
+    print(f"[info] Wrote 10 SVGs to {ASSETS_DIR}")
 
 
 if __name__ == "__main__":

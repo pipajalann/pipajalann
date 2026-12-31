@@ -26,4 +26,10 @@
 </picture>
 </a>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
+  <img src="./assets/stack-dark.svg" alt="Tech Stack Matrix" width="100%" />
+</picture>
+
 </div>

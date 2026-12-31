@@ -17,5 +17,25 @@
     "fallbackRelease": "v0.6.0",
     "stack": "RUST · QML · LUA",
     "tags": ["0PX GEOMETRY", "ZERO-CRATE RUST", "HYPRLAND LUA", "TAILSCALE PWA"]
-  }
+  },
+  "stackGroups": [
+    {
+      "title": "WEB // FULLSTACK",
+      "items": [
+        { "name": "PYTHON", "sub": "FASTAPI", "primary": true },
+        { "name": "REACT", "sub": "FRONTEND UI", "primary": true },
+        { "name": "JAVASCRIPT", "sub": "ES / DOM" },
+        { "name": "HTML & CSS", "sub": "RAW 0PX UI" }
+      ]
+    },
+    {
+      "title": "SYSTEM // WM & NATIVE",
+      "items": [
+        { "name": "RUST", "sub": "ZERO-CRATE", "primary": true },
+        { "name": "QML / QT6", "sub": "QUICKSHELL", "primary": true },
+        { "name": "LUA", "sub": "HYPRLAND 0.57+" },
+        { "name": "BASH / FISH", "sub": "LINUX / WAYLAND" }
+      ]
+    }
+  ]
 }
