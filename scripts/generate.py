@@ -443,22 +443,27 @@ def render_stack(cfg: dict[str, Any], theme_name: str) -> str:
         gap = 8.0
         cw = (inner_w - gap) / 2.0  # 185px
         ch = 36.0
+        perim = int(round(2 * (cw + ch)))
+        dash = 88
+        gap_dash = perim - dash
         for idx, it in enumerate(items):
             col = idx % 2
             row = idx // 2
             cx = gx + pad + col * (cw + gap)
             cy = 44.0 + row * (ch + gap)
             is_pri = bool(it.get("primary", False))
-            blocks.append(f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cw:.1f}" height="{ch:.1f}" fill="{chip_bg}"/>')
+            blocks.append(
+                f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cw:.1f}" height="{ch:.1f}" fill="{chip_bg}" stroke="{t["border"]}" stroke-width="1"/>'
+            )
             if is_pri:
-                begin = f"{(gi * 2 + idx) * 0.45:.2f}s"
+                begin = f"{(gi * 2 + idx) * 0.65:.2f}s"
                 blocks.append(
-                    f'<rect x="{cx:.1f}" y="{cy:.1f}" width="3" height="{ch:.1f}" fill="{accent}">'
-                    f'<animate attributeName="opacity" values="1;0.2;1" begin="{begin}" dur="2.8s" repeatCount="indefinite"/>'
+                    f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cw:.1f}" height="{ch:.1f}" fill="none" stroke="{accent}" stroke-width="1.8" stroke-dasharray="{dash} {gap_dash}">'
+                    f'<animate attributeName="stroke-dashoffset" from="0" to="-{perim}" begin="{begin}" dur="3.0s" repeatCount="indefinite"/>'
                     f'</rect>'
                 )
             blocks.append(
-                f'<text x="{cx + cw / 2 + (1.5 if is_pri else 0):.1f}" y="{cy + 22.5:.1f}" text-anchor="middle" fill="{t["text"]}" font-family="{FONT_MONO}" font-size="11" font-weight="800" letter-spacing="0.8">{esc(it["name"])}</text>'
+                f'<text x="{cx + cw / 2:.1f}" y="{cy + 22.5:.1f}" text-anchor="middle" fill="{t["text"]}" font-family="{FONT_MONO}" font-size="11" font-weight="800" letter-spacing="0.8">{esc(it["name"])}</text>'
             )
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Tech Stack">
