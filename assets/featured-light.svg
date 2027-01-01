@@ -12,7 +12,7 @@
   </g>
 
   <text x="36" y="74" fill="#0B0B0B" font-family="'Helvetica Neue', 'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="28" font-weight="900" letter-spacing="0.4">metro-hyprland-dotfiles</text>
-  <text x="36" y="106" fill="#5E5D57" font-family="'Helvetica Neue', 'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.5">Pure flat 0px Wayland desktop shell — Hyprland Lua, Quickshell QML, zero-crate Rust...</text>
+  <text x="36" y="106" fill="#5E5D57" font-family="'Helvetica Neue', 'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.5">Windows Phone / Metro-inspired Wayland desktop shell built on CachyOS, Hyprland...</text>
 
   <!-- Right: Crisp Vector Star + Stack & Open CTA -->
   <line x1="664" y1="0" x2="664" y2="138" stroke="#D1CFC7" stroke-width="1"/>
